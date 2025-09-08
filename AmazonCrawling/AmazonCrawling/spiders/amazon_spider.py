@@ -8,15 +8,6 @@ class AmazonSpiderSpider(scrapy.Spider):
         "https://www.amazon.in/s?k=books&rh=p_n_publication_date%3A2684819031"
     ]
 
-    custom_settings = {
-        'ROBOTSTXT_OBEY': False,  # Amazon blocks in robots.txt
-        'DOWNLOAD_DELAY': 1.0,    # Slow down to avoid getting blocked
-        'DEFAULT_REQUEST_HEADERS': {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Accept-Language': 'en-US,en;q=0.9',
-        },
-    }
-
     def parse(self, response):
         if 'text/html' not in response.headers.get('Content-Type', b'').decode():
             self.logger.warning("Non-HTML response. Skipping...")
